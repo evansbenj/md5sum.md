@@ -42,12 +42,40 @@ samtools faidx reference
 module load freebayes/1.3.7
 fasta_generate_regions.py reference.fai 1000000 > regions.txt
 ```
-Now use this command to make a bunch of smaller regions that will have the prefix "part_". You need to adjust the "109" and "110" so that the number of rows in each of the resulting part_ files is less than 10000 (the MaxArraySize).
+
 
 ```
 lines=$(wc -l < regions.txt)
 split -d -l $(( (lines + 109) / 110 )) regions.txt part_
 ```
+
+
+# freebayes bed file
+
+Use sed to convert the 'part_' files above to bed files
+
+```
+#!/bin/sh
+#SBATCH --job-name=freebayes
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=1
+#SBATCH --time=24:00:00
+#SBATCH --mem=125gb
+#SBATCH --output=freebayes.%J.out
+#SBATCH --error=freebayes.%J.err
+#SBATCH --account=rrg-ben
+
+module load StdEnv/2023 freebayes/1.3.10
+module load tabix
+# sbatch 2025_freebayes.sh ref listofbamz bedfile > multi_sample_results.vcf
+freebayes -f ${1} -L ${2} -t ${3} --min-mapping-quality 30 --min-base-quality 20 --min-alternate-count 2 | bgzip > multi_sample_results_${3}.vcf.gz
+tabix -p vcf multi_sample_results_${3}.vcf.gz
+```
+
+
+# Freebayes array (didn't work)
+Now use this command to make a bunch of smaller regions that will have the prefix "part_". You need to adjust the "109" and "110" so that the number of rows in each of the resulting part_ files is less than 10000 (the MaxArraySize).
+
 
 Before you run the script below, you need to make a bash variable that is equal to the number of rows in  your "part_" file:
 ```
