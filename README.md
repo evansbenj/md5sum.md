@@ -48,127 +48,19 @@ fasta_generate_regions.py reference.fai 1000000 > regions.txt
 lines=$(wc -l < regions.txt)
 split -d -l $(( (lines + 109) / 110 )) regions.txt part_
 ```
-Use sed to convert the 'part_' files above to bed files
+Use sed to convert the 'part_' files above to bed files. Make the first coordinate begin with one if it is zero and also substract one from the end coordinate:
 ```
 for file in part_[0-9]*; do
     [ -f "$file" ] || continue
-    awk -F '[:-]' 'BEGIN{OFS="\t"} {print $1,$2,$3}' "$file" > "${file}.tmp" && mv "${file}.tmp" "$file"
+    awk -F '[:-]' 'BEGIN{OFS="\t"} {
+        if ($2 == 0) $2 = 1
+        $3 = $3 - 1
+        print $1, $2, $3
+    }' "$file" > "${file}.tmp" && mv "${file}.tmp" "$file"
 done
 ```
 
-Then I think we need to make the end coordinate one less in place for all files like this:
-```
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_00 > tmp && mv tmp part_00
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_01 > tmp && mv tmp part_01
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_02 > tmp && mv tmp part_02
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_03 > tmp && mv tmp part_03
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_04 > tmp && mv tmp part_04
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_05 > tmp && mv tmp part_05
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_06 > tmp && mv tmp part_06
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_07 > tmp && mv tmp part_07
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_08 > tmp && mv tmp part_08
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_09 > tmp && mv tmp part_09
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_10 > tmp && mv tmp part_10
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_11 > tmp && mv tmp part_11
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_12 > tmp && mv tmp part_12
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_13 > tmp && mv tmp part_13
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_14 > tmp && mv tmp part_14
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_15 > tmp && mv tmp part_15
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_16 > tmp && mv tmp part_16
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_17 > tmp && mv tmp part_17
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_18 > tmp && mv tmp part_18
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_19 > tmp && mv tmp part_19
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_20 > tmp && mv tmp part_20
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_21 > tmp && mv tmp part_21
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_22 > tmp && mv tmp part_22
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_23 > tmp && mv tmp part_23
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_24 > tmp && mv tmp part_24
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_25 > tmp && mv tmp part_25
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_26 > tmp && mv tmp part_26
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_27 > tmp && mv tmp part_27
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_28 > tmp && mv tmp part_28
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_29 > tmp && mv tmp part_29
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_30 > tmp && mv tmp part_30
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_31 > tmp && mv tmp part_31
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_32 > tmp && mv tmp part_32
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_33 > tmp && mv tmp part_33
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_34 > tmp && mv tmp part_34
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_35 > tmp && mv tmp part_35
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_36 > tmp && mv tmp part_36
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_37 > tmp && mv tmp part_37
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_38 > tmp && mv tmp part_38
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_39 > tmp && mv tmp part_39
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_40 > tmp && mv tmp part_40
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_41 > tmp && mv tmp part_41
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_42 > tmp && mv tmp part_42
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_43 > tmp && mv tmp part_43
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_44 > tmp && mv tmp part_44
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_45 > tmp && mv tmp part_45
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_46 > tmp && mv tmp part_46
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_47 > tmp && mv tmp part_47
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_48 > tmp && mv tmp part_48
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_49 > tmp && mv tmp part_49
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_50 > tmp && mv tmp part_50
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_51 > tmp && mv tmp part_51
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_52 > tmp && mv tmp part_52
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_53 > tmp && mv tmp part_53
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_54 > tmp && mv tmp part_54
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_55 > tmp && mv tmp part_55
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_56 > tmp && mv tmp part_56
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_57 > tmp && mv tmp part_57
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_58 > tmp && mv tmp part_58
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_59 > tmp && mv tmp part_59
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_60 > tmp && mv tmp part_60
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_61 > tmp && mv tmp part_61
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_62 > tmp && mv tmp part_62
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_63 > tmp && mv tmp part_63
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_64 > tmp && mv tmp part_64
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_65 > tmp && mv tmp part_65
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_66 > tmp && mv tmp part_66
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_67 > tmp && mv tmp part_67
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_68 > tmp && mv tmp part_68
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_69 > tmp && mv tmp part_69
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_70 > tmp && mv tmp part_70
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_71 > tmp && mv tmp part_71
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_72 > tmp && mv tmp part_72
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_73 > tmp && mv tmp part_73
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_74 > tmp && mv tmp part_74
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_75 > tmp && mv tmp part_75
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_76 > tmp && mv tmp part_76
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_77 > tmp && mv tmp part_77
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_78 > tmp && mv tmp part_78
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_79 > tmp && mv tmp part_79
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_80 > tmp && mv tmp part_80
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_81 > tmp && mv tmp part_81
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_82 > tmp && mv tmp part_82
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_83 > tmp && mv tmp part_83
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_84 > tmp && mv tmp part_84
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_85 > tmp && mv tmp part_85
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_86 > tmp && mv tmp part_86
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_87 > tmp && mv tmp part_87
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_88 > tmp && mv tmp part_88
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_89 > tmp && mv tmp part_89
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_9000 > tmp && mv tmp part_9000
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_9001 > tmp && mv tmp part_9001
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_9002 > tmp && mv tmp part_9002
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_9003 > tmp && mv tmp part_9003
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_9004 > tmp && mv tmp part_9004
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_9005 > tmp && mv tmp part_9005
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_9006 > tmp && mv tmp part_9006
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_9007 > tmp && mv tmp part_9007
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_9008 > tmp && mv tmp part_9008
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_9009 > tmp && mv tmp part_9009
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_9010 > tmp && mv tmp part_9010
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_9011 > tmp && mv tmp part_9011
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_9012 > tmp && mv tmp part_9012
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_9013 > tmp && mv tmp part_9013
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_9014 > tmp && mv tmp part_9014
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_9015 > tmp && mv tmp part_9015
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_9016 > tmp && mv tmp part_9016
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_9017 > tmp && mv tmp part_9017
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_9018 > tmp && mv tmp part_9018
-awk 'BEGIN{OFS="\t"} {$3=$3-1; print}' part_9019 > tmp && mv tmp part_9019
-```
+
 
 
 # freebayes bed file
