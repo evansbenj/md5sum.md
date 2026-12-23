@@ -51,8 +51,8 @@ split -d -l $(( (lines + 109) / 110 )) regions.txt part_
 Use sed to convert the 'part_' files above to bed files
 ```
 for file in part_[0-9]*; do
-    [[ -f "$file" && "$file" != *.bed ]] || continue
-    awk -F '[:-]' '{print $1 "\t" $2 "\t" $3}' "$file" > "${file}.bed"
+    [ -f "$file" ] || continue
+    awk -F '[:-]' 'BEGIN{OFS="\t"} {print $1,$2,$3}' "$file" > "${file}.tmp" && mv "${file}.tmp" "$file"
 done
 ```
 
