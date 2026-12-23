@@ -60,7 +60,7 @@ for file in part_[0-9]*; do
 done
 ```
 
-Execute this for each bedfile in the directory beginning with 'part_'
+Start jobz for each bedfile in the directory beginning with 'part_'
 ```
 #!/bin/bash
 
@@ -69,7 +69,7 @@ for file in part_*; do
 
     echo "Processing $file"
 
-    bash ../../../../ben_scripts/2025_freebayes_bedfile.sh \
+    sbatch ../../../../ben_scripts/2025_freebayes_bedfile.sh \
         ../../../../../../def-ben/ben/2025_longipes/longipes_hifiasm/longipes_hifiasm.bp.p_ctg.fa \
         bamfilz.txt \
         "$file"
