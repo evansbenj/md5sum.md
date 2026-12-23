@@ -49,6 +49,12 @@ lines=$(wc -l < regions.txt)
 split -d -l $(( (lines + 109) / 110 )) regions.txt part_
 ```
 Use sed to convert the 'part_' files above to bed files
+```
+for file in part_[0-9]*; do
+    [[ -f "$file" && "$file" != *.bed ]] || continue
+    awk -F '[:-]' '{print $1 "\t" $2 "\t" $3}' "$file" > "${file}.bed"
+done
+```
 
 Then I think we need to make the end coordinate one less in place for all files like this:
 ```
