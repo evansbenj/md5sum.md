@@ -11,6 +11,13 @@ scontrol show job <jobid>
 ```
 scontrol update job=123456 JobName=my_new_name
 ```
+# compile latex from commandline
+```
+pdflatex myfile.tex
+bibtex myfile
+pdflatex myfile.tex
+pdflatex myfile.tex
+```
 
 # Get lines with values higher than some number in two columns
 ```
